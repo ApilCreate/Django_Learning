@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'organization',
     'teaching',
     'student',
-    'parent'
+    'parent',
+    'user',
 ]
 
 MIDDLEWARE = [
