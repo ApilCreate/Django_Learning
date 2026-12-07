@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'parent',
     'user',
     'management',
+    'studentmanagementsystem',
 ]
 
 MIDDLEWARE = [

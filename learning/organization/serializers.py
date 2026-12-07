@@ -38,8 +38,8 @@ class OrganizationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Organization
-        fields = ["id", "name", "description", "instructors", "created_at", "updated_at"]
-        read_only_fields = ["created_at", "updated_at"]
+        fields = ["id", "name", "description", "instructors", "created_at", "updated_at", "is_deleted", "deleted_at"]
+        read_only_fields = ["created_at", "updated_at", "is_deleted", "deleted_at"]
 
 
 # Instructor Serializer
@@ -63,7 +63,12 @@ class InstructorSerializer(serializers.ModelSerializer):
             "organization",
             "organization_detail",
             "courses",
+            "created_at",
+            "updated_at",
+            "is_deleted",
+            "deleted_at",
         ]
+        read_only_fields = ["created_at", "updated_at", "is_deleted", "deleted_at"]
 
 
 # Course Serializer
@@ -75,4 +80,15 @@ class CourseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ["id", "name", "description", "instructor", "instructor_detail"]
+        fields = [
+            "id",
+            "name",
+            "description",
+            "instructor",
+            "instructor_detail",
+            "created_at",
+            "updated_at",
+            "is_deleted",
+            "deleted_at",
+        ]
+        read_only_fields = ["created_at", "updated_at", "is_deleted", "deleted_at"]
