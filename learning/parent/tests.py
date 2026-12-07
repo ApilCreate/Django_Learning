@@ -29,3 +29,7 @@ class ParentUpdateDeleteTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(Parent.objects.filter(pk=self.parent.pk).exists())
+
+    def test_get_missing_parent_returns_404(self):
+        response = self.client.get("/parent/9999/")
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
