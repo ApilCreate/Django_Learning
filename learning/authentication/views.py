@@ -1,28 +1,27 @@
-from django.shortcuts import render
-from django.http import HttpResponse,JsonResponse
-from rest_framework.decorators import api_view
 from django.contrib.auth import authenticate, login as auth_login
-from .serializer import LoginSerializer
+from rest_framework import status
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
 
 @api_view(['GET'])
-# Create your views here.
 def first_view(request):
-    return JsonResponse({"message": "Hello World"})
+    return Response({"message": "Hello World"})
 
+
+@api_view(['GET'])
 def welcome(request):
-    return JsonResponse({"greetings": "Welcome to Django Class"})
+    return Response({"greetings": "Welcome to Django Class"})
+
 
 @api_view(['POST'])
 def login(request):
     username = request.data.get('username')
     password = request.data.get('password')
 
-    #Auth logic here:
     user = authenticate(request, username=username, password=password)
-    if user is not None:
-        auth_login(request, user)
-        return JsonResponse({'message': 'Login Successful'})
-    else:
-        return JsonResponse({'message': 'Invalid Credentials'}, status=401)
+    if user is None:
+        return Response({'message': 'Invalid Credentials'}, status=status.HTTP_401_UNAUTHORIZED)
 
-
+    auth_login(request, user)
+    return Response({'message': 'Login Successful'})
