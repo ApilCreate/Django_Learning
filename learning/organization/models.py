@@ -64,6 +64,12 @@ class Organization(SoftDeleteModel):
     def __str__(self):
         return self.name
 
+    def delete(self, using=None, keep_parents=False):
+        # Soft delete the instructors (and their courses) together with the organization.
+        for instructor in self.instructors.all():
+            instructor.delete()
+        super().delete(using=using, keep_parents=keep_parents)
+
 
 class Instructor(SoftDeleteModel):
     name = models.CharField(max_length=120)
@@ -74,6 +80,11 @@ class Instructor(SoftDeleteModel):
 
     def __str__(self):
         return self.name
+
+    def delete(self, using=None, keep_parents=False):
+        # Soft delete the instructor's courses too.
+        self.courses.all().delete()
+        super().delete(using=using, keep_parents=keep_parents)
 
 
 class Course(SoftDeleteModel):

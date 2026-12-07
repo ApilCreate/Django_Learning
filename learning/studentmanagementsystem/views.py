@@ -16,7 +16,7 @@ def department_list(request):
     # GET: Get all departments
     if request.method == "GET":
 
-        departments = Department.objects.all()
+        departments = Department.objects.prefetch_related("students")
 
         serializer = DepartmentSerializer(
             departments,
@@ -103,7 +103,7 @@ def student_list(request):
     # GET: Get all students
     if request.method == "GET":
 
-        students = Student.objects.all()
+        students = Student.objects.select_related("department").prefetch_related("courses")
 
         serializer = StudentSerializer(
             students,
@@ -190,7 +190,7 @@ def course_list(request):
     # GET: Get all courses
     if request.method == "GET":
 
-        courses = Course.objects.all()
+        courses = Course.objects.prefetch_related("students")
 
         serializer = CourseSerializer(
             courses,

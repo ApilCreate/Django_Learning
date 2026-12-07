@@ -59,6 +59,11 @@ class Department(SoftDeleteModel):
     def __str__(self):
         return self.title
 
+    def delete(self, using=None, keep_parents=False):
+        # Soft delete the department's students too.
+        self.students.all().delete()
+        super().delete(using=using, keep_parents=keep_parents)
+
 
 class Student(SoftDeleteModel):
     name = models.CharField(max_length=120)
