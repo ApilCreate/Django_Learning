@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import View_Students
+from .views import view_students
 
 urlpatterns = [
-    path('std/',View_Students),
+    path('std/', view_students),
 ]
