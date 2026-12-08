@@ -26,6 +26,7 @@ urlpatterns = [
     path('student/', include('student.urls')),
     path('parent/', include('parent.urls')),
     path('user/', include('user.urls')),
+    path('books/', include('Books.urls')),
 ]
 
 
